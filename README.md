@@ -36,12 +36,12 @@ pip install opencv-python pillow matplotlib scikit-learn scikit-image<br>
 
 # Training model<br>
 python train.py<br>
-# Or<br>
+Or<br>
 python main.py  # Set trainOrVal: 'train' in config.yaml<br>
 
 # Verifying model<br>
 python val.py<br>
-# Or<br>
+Or<br>
 python main.py  # Set trainOrVal: 'val' in config.yaml<br>
 
 # Configuration Description<br>
