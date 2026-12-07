@@ -13,58 +13,61 @@
 **Flexible Configuration: allows for flexible model parameter adjustment via YAML configuration files.
 
 # Environment requirements
-‌**Python‌: 3.7+
-‌**PyTorch‌: 1.8+
-‌**CUDA‌: Recommended for GPU acceleration
-‌**Other Dependencies‌: See requirements.txt (create manually if needed)
+** Python: 3.7+
+‌** PyTorch‌: 1.8+
+‌** CUDA‌: Recommended for GPU acceleration
+‌** Other Dependencies‌: See requirements.txt (create manually if needed)
 
 # Installation
-‌Clone the repository:‌
-bash
-git clone <repository-url>
-cd ST-Transformer-GAR-GC
-‌Install dependencies:‌
-bash
-pip install -r requirements.txt
-‌Or install manually:‌
-bash
-pip install torch torchvision
-pip install numpy easydict pyyaml
-pip install opencv-python pillow matplotlib scikit-learn scikit-image
+‌** Clone the repository:‌
+** bash
+** git clone <repository-url>
+** cd ST-Transformer-GAR-GC
+‌** Install dependencies:‌
+
+**bash
+**pip install -r requirements.txt
+‌**Or install manually:‌
+
+**bash
+**pip install torch torchvision
+**pip install numpy easydict pyyaml
+**pip install opencv-python pillow matplotlib scikit-learn scikit-image
 
 # Training model
-python train.py
-# Or
-python main.py  # Set trainOrVal: 'train' in config.yaml
+** python train.py
+** # Or
+** python main.py  # Set trainOrVal: 'train' in config.yaml
 
 # Verifying model 
-python val.py
-# Or
-python main.py  # Set trainOrVal: 'val' in config.yaml
+** python val.py
+** # Or
+** python main.py  # Set trainOrVal: 'val' in config.yaml
 
 # Configuration Description
-The main configuration file is located at config/config.yaml. You can adjust the following parameters:
-‌**Model Parameters:‌
-embed_features: Feature embedding dimension (default: 512)
-encoderLayersNum: Number of Transformer encoder layers (default: 3)
-headNum: Number of multi-head attention heads (default: 8)
-KEYT: Number of key frames (default: 4)
-‌**Training Parameters:‌
-train.totalEpochs: Total number of training epochs
-train.optimizer.kwargs.lr: Learning rate
-train.scheduler.milestones: Learning rate decay milestones
-‌**Dataset Parameters:‌
-dataset.data_path: Path to the dataset
-dataset.train.batch_size: Training batch size
-dataset.val.batch_size: Validation batch size
+** The main configuration file is located at config/config.yaml. You can adjust the following parameters:
+‌** Model Parameters:‌
+** embed_features: Feature embedding dimension (default: 512)
+** encoderLayersNum: Number of Transformer encoder layers (default: 3)
+** headNum: Number of multi-head attention heads (default: 8)
+** KEYT: Number of key frames (default: 4)
+‌** Training Parameters:‌
+** train.totalEpochs: Total number of training epochs
+** train.optimizer.kwargs.lr: Learning rate
+** train.scheduler.milestones: Learning rate decay milestones
+‌** Dataset Parameters:‌
+** dataset.data_path: Path to the dataset
+** dataset.train.batch_size: Training batch size
+** dataset.val.batch_size: Validation batch size
 
 # Datasets
-**This project supports the following datasets:
-Collective Activity Dataset
-Volleyball Dataset
-Custom datasets (must be organized according to the corresponding format)
-‌**The dataset should include:‌
-Video frame sequences
-Bounding box annotations (bboxes)
+** This project supports the following datasets:
+** Collective Activity Dataset
+** Volleyball Dataset
+** Custom datasets (must be organized according to the corresponding format)
+‌
+** The dataset should include:‌
+** Video frame sequences
+** Bounding box annotations (bboxes)
 Individual action labels (actions)
 Group activity labels (activities)
