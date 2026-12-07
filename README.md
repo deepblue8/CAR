@@ -13,61 +13,63 @@
 **Flexible Configuration: allows for flexible model parameter adjustment via YAML configuration files.<br>
 
 # Environment requirements
-** Python: 3.7+
-‌** PyTorch‌: 1.8+
-‌** CUDA‌: Recommended for GPU acceleration
-‌** Other Dependencies‌: See requirements.txt (create manually if needed)
+Python: 3.7+<br>
+‌PyTorch‌: 1.8+<br>
+‌CUDA‌: Recommended for GPU acceleration<br>
+‌Other Dependencies‌: See requirements.txt (create manually if needed)<br>
 
 # Installation
-‌** Clone the repository:‌
-** bash
-** git clone <repository-url>
-** cd ST-Transformer-GAR-GC
-‌** Install dependencies:‌
+‌Clone the repository:‌<br>
+bash<br>
+git clone <repository-url><br>
+cd ST-Transformer-GAR-GC<br>
+‌Install dependencies:‌<br>
 
-**bash
-**pip install -r requirements.txt
-‌**Or install manually:‌
+bash<br>
+pip install -r requirements.txt<br>
+‌Or install manually:‌<br>
 
-**bash
-**pip install torch torchvision
-**pip install numpy easydict pyyaml
-**pip install opencv-python pillow matplotlib scikit-learn scikit-image
+bash<br>
+pip install torch torchvision<br>
+pip install numpy easydict pyyaml<br>
+pip install opencv-python pillow matplotlib scikit-learn scikit-image<br>
 
-# Training model
-** python train.py
-** # Or
-** python main.py  # Set trainOrVal: 'train' in config.yaml
+# Training model<br>
+python train.py<br>
+# Or<br>
+python main.py  # Set trainOrVal: 'train' in config.yaml<br>
 
-# Verifying model 
-** python val.py
-** # Or
-** python main.py  # Set trainOrVal: 'val' in config.yaml
+# Verifying model<br>
+python val.py<br>
+# Or<br>
+python main.py  # Set trainOrVal: 'val' in config.yaml<br>
 
-# Configuration Description
-** The main configuration file is located at config/config.yaml. You can adjust the following parameters:
-‌** Model Parameters:‌
-** embed_features: Feature embedding dimension (default: 512)
-** encoderLayersNum: Number of Transformer encoder layers (default: 3)
-** headNum: Number of multi-head attention heads (default: 8)
-** KEYT: Number of key frames (default: 4)
-‌** Training Parameters:‌
-** train.totalEpochs: Total number of training epochs
-** train.optimizer.kwargs.lr: Learning rate
-** train.scheduler.milestones: Learning rate decay milestones
-‌** Dataset Parameters:‌
-** dataset.data_path: Path to the dataset
-** dataset.train.batch_size: Training batch size
-** dataset.val.batch_size: Validation batch size
-
-# Datasets
-** This project supports the following datasets:
-** Collective Activity Dataset
-** Volleyball Dataset
-** Custom datasets (must be organized according to the corresponding format)
+# Configuration Description<br>
+The main configuration file is located at config/config.yaml. You can adjust the following parameters:<br>
 ‌
-** The dataset should include:‌
-** Video frame sequences
-** Bounding box annotations (bboxes)
+Model Parameters:‌<br>
+embed_features: Feature embedding dimension (default: 512)<br>
+encoderLayersNum: Number of Transformer encoder layers (default: 3)<br>
+headNum: Number of multi-head attention heads (default: 8)<br>
+KEYT: Number of key frames (default: 4)<br>
+‌Training Parameters:‌<br>
+train.totalEpochs: Total number of training epochs<br>
+train.optimizer.kwargs.lr: Learning rate<br>
+train.scheduler.milestones: Learning rate decay milestones<br>
+‌
+Dataset Parameters:‌<br>
+dataset.data_path: Path to the dataset<br>
+dataset.train.batch_size: Training batch size<br>
+dataset.val.batch_size: Validation batch size<br>
+
+# Datasets<br>
+This project supports the following datasets:<br>
+Collective Activity Dataset<br>
+Volleyball Dataset<br>
+Custom datasets (must be organized according to the corresponding format)<br>
+‌
+The dataset should include:‌<br>
+Video frame sequences<br>
+Bounding box annotations (bboxes)<br>
 Individual action labels (actions)
 Group activity labels (activities)
